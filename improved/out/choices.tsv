@@ -1,0 +1,13 @@
+choice	option used	where in the report	alternatives (diagnostics only)
+rating set	human ratings of Eloundou et al. (human_rating_gamma)	Box 3.4: "The authors along with AI experts classify tasks"	GPT-4 ratings: 53.69
+measure now or near future	share of tasks rated E1 or E2 (gamma)	Annex 3.A and Annex Table 3.A.1	-
+highly exposed threshold	strictly above 0.5	Box 3.4: "highly exposed if these measures exceed 50%" (the summary of the chapter says "at least 50% of their job tasks")	>= 0.5: 43.17
+O*NET to 6-digit SOC	.00 row, else mean of sub-codes	not stated	-
+OEWS aggregates ending in 0	mean of SOC codes under the code	not stated	-
+other OEWS aggregates	mean of SOC codes of the same broad group	not stated	-
+All Other codes	dropped (no score)	not stated	-
+regions	50 states and DC; territories dropped	Figure 3.10 note: TL-2 regions	-
+suppressed counts	dropped	not stated	-
+denominator	employment with a published count and a score	not stated	state total: 41.56
+country value	pooled employment of the 51 regions	Figure 3.10 "Country average", weighting not stated	unweighted mean: 41.38
+year	OEWS May 2023	Figure 3.10 note: 2023 for the United States	-

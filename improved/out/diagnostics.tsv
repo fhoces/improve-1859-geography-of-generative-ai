@@ -1,0 +1,7 @@
+variant	US	min region	min	Wyoming	District of Columbia
+frozen	42.39	Mississippi	33.88	33.91	68.65
+GPT-4 ratings (dv_rating_gamma)	53.69	Mississippi	46.42	48.1	74.05
+threshold >= 0.5	43.17	Mississippi	34.61	34.76	68.83
+denominator = state total	41.56	Wyoming	33.03	33.03	65.37
+unweighted mean of regions	41.38	Mississippi	33.88	33.91	68.65
+E1 only (human_rating_alpha), not the measure	3.02	Wyoming	1.95	1.95	5.82

@@ -1,0 +1,13 @@
+PASSED	51 regions (50 states and DC)	51 vs 51
+PASSED	employment with a score >= 95 percent	98.73
+PASSED	employment linked by a direct code match >= 90 percent	92.80
+PASSED	detailed employment <= state total, every region	all regions
+FAILED	MAIN: US share highly exposed, now or near future	ours 42.39 vs about 43
+PASSED	side: Wyoming	ours 33.91 vs about 33.8
+PASSED	side: District of Columbia	ours 68.65 vs about 68.9
+FAILED	side: region with the lowest share is Wyoming	ours Mississippi vs Wyoming
+PASSED	planted T1 (alpha column) caught by the main match	planted gives 3.02
+PASSED	made-up file: pooled share is 910/1100	82.727 vs 82.727
+PASSED	planted T2 (unweighted mean) caught	planted gives 50.000
+PASSED	planted T3 (major rows kept) caught by the employment-total check	detailed sum exceeds total
+PASSED	planted T4 (8-digit key) caught by the direct-link check	direct link 0.00

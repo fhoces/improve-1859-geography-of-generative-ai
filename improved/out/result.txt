@@ -1,0 +1,6 @@
+settings: {"rating_column": "human_rating_gamma", "threshold": 0.5, "threshold_strict": true, "onet_detail_rule": "use .00 when present, else mean of sub-codes", "drop_areas": ["Guam", "Puerto Rico", "Virgin Islands"], "denominator": "covered", "country_weighting": "employment", "oews_zip_member": "oesm23st/state_M2023_dl.xlsx"}
+OEWS detailed codes: 830; scored: 784; rules: {'direct': 771, 'all other: dropped': 46, 'aggregate ending in 0': 7, 'broad group stand-in': 6}
+regions: 51; employment covered by a score: 98.73 percent of published detailed employment
+US share highly exposed now or near future: 42.39
+minimum region: Mississippi 33.88
+maximum region: District of Columbia 68.65

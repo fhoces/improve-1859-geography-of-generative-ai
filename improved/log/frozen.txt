@@ -1,0 +1,70 @@
+Frozen note, study 1859: OECD (2024), Job Creation and Local Economic Development 2024: The Geography of Generative AI
+Written before any result of ours was computed. Clock (from the command date): Mon Dec 28 22:04:48 PST 2026
+
+MAIN NUMBER
+- Share of US employment highly exposed to generative AI now or in the near future, latest available year (2023 for the US).
+  Figure 3.10 (printed page 139, PDF page 141), the "Country average" marker for the United States. Not printed in text: read off the figure.
+  Target as filed in the census: about 43 percent. The triage reading of the vector drawing gave 42.7.
+- Side numbers on the same figure (read off the figure): minimum US region Wyoming about 33.8, maximum District of Columbia about 68.9.
+- Side numbers printed in text, not built here: Figure 3.15, US metropolitan 43.1 and non-metropolitan 32 (needs the OEWS metropolitan-area
+  file of May 2023, not on the disk; see "for the browser").
+
+MATCH RULE (in full)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant
+or "no effect", it must round to the printed digits. Both conditions hold together. For the main number the target is 43 (two digits):
+our value must lie within 41.28 to 44.72 AND round to 43 (42.5 to 43.5). Both together: 42.5 <= ours < 43.5.
+Side numbers: Wyoming must round to 34, District of Columbia to 69 (and lie within 4 percent of 33.8 and 68.9). A side miss is reported
+as a miss and does not move the level if the main number matches.
+
+INPUTS
+1. Eloundou, Manning, Mishkin and Rock, "GPTs are GPTs", occupation-level file data/occ_level.csv, public repository
+   https://github.com/openai/GPTs-are-GPTs (branch main), fetched 2026-12-28 by script, sha256 40c74f53...749acb (same as the copy held
+   by the census project for other studies). 923 O*NET-SOC 2019 occupations.
+2. US Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), May 2023, state file oesm23st.zip
+   (state_M2023_dl.xlsx), release of March 2024 (file date 2024-03-05 inside the zip). bls.gov refuses scripts: copy downloaded by the
+   project lead in a browser on 2026-12-10 for another study (filed with its SHA256.txt), sha256 e76daf09...e9d887. Not a web archive.
+
+CHAIN (from the report, Box 3.4, Table 3.1, Annex 3.A and Annex Table 3.A.1 and 3.A.2)
+a. Occupation exposure "now or in the near future" = share of an occupation's tasks rated E1 or E2 (Annex 3.A: "includes those tasks
+   classified under E1 and E2"). In occ_level.csv this is the column *_rating_gamma (gamma = E1 + E2; alpha = E1; beta = E1 + 0.5 E2).
+b. Highly exposed occupation: the measure exceeds 50 percent ("highly exposed if these measures exceed 50%").
+c. Share of employment in highly exposed occupations, by region (TL-2 = US states and the District of Columbia), year 2023.
+d. Country value: the same share for the whole country.
+
+CHOICES THE REPORT LEAVES OPEN (option chosen, why)
+C1 Rating set: human ratings (human_rating_gamma). Box 3.4: "The authors along with AI experts classify tasks". Alternative (GPT-4 ratings,
+   dv_rating_gamma) only as a diagnostic after the result.
+C2 Threshold: strictly greater than 0.5 ("exceed"). Alternative (>= 0.5) only as a diagnostic.
+C3 O*NET to OEWS link (not described in the report):
+   - O*NET-SOC code to 6-digit SOC: use the .00 row when it exists; when a SOC code has only sub-codes (.01, .02...), the unweighted mean of
+     their scores. Then threshold.
+   - OEWS detailed code equal to a SOC code from the step above: direct match.
+   - OEWS detailed code ending in 0 (an OEWS aggregate, e.g. 13-1020): unweighted mean of the scores of SOC codes that start with the code
+     without its last digit (13-102x).
+   - Other unmatched OEWS code whose title does not end in "All Other" (OEWS aggregates such as 25-9045, 51-2028): unweighted mean of the
+     SOC codes of the same broad group (first 6 characters, e.g. 25-904x). Stand-in for the BLS list of OEWS aggregations (on bls.gov).
+   - "All Other" codes: no score; dropped.
+   The share of employment left without a score is reported.
+C4 Employment: TOT_EMP of rows with O_GROUP "detailed", industry cross-industry (the state file has only that), areas = 50 states and the
+   District of Columbia (Guam, Puerto Rico and the Virgin Islands dropped: not in the US TL-2 set of the OECD and not in national OEWS).
+   Suppressed counts ("**") are dropped.
+C5 Denominator: employment of detailed occupations with a published count and a score (share among covered employment).
+   Alternative (state total employment, O_GROUP "total") only as a diagnostic.
+C6 Country value: employment-weighted, i.e. pooled employment of the 51 regions (the report's "Country average" does not say weighted or
+   not; other figures of the chapter state their weighting). Unweighted mean of the 51 regions only as a diagnostic.
+C7 Year: OEWS May 2023 ("Last available year ... 2023 for ... the United States", note to Figure 3.10).
+
+TESTS THAT MUST FAIL (planted errors, in test/)
+T1 wrong column (alpha, exposure now, in place of gamma): the US share must leave the match band.
+T2 wrong aggregation (unweighted mean over regions in place of pooled employment) on a made-up two-region file where the two differ:
+   the test must detect it.
+T3 wrong filter (keep O_GROUP "major" rows together with detailed): the code must refuse or the employment total check must fail.
+T4 wrong merge key (8-digit O*NET code against 6-digit OEWS code): match rate check must fail.
+
+WHAT I HAD SEEN OF THE RESULT BEFORE WRITING THIS
+Only the triage values above (42.7, 33.8, 68.9 read off the figure; 43.1 and 32 printed in Figure 3.15). I looked at the column names
+and code coverage of both inputs (which OEWS detailed codes have no O*NET code) to write C3 and C4. No share was computed.
+
+STATLINK
+The report PDF and the saved page carry no StatLink address. The full report on oecd.org (component-7) and oecd-ilibrary.org refuse
+scripts (403). A StatLink of Figure 3.10, if found in a browser, would be the authors' published values and settle the target.
