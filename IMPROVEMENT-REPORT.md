@@ -6,13 +6,13 @@
 | Authors | OECD, 2024 (Chapter 3 by Agustin Basauri) |
 | Version used | OECD report of November 2024, https://doi.org/10.1787/83325127-en |
 | Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 5 of 7: the chain runs from public files and the main number misses; mark "target read off a figure" |
+| Census score after | 6 of 7: the chain runs from public files and the main number lies inside the 4 percent band of a target read off a figure; mark "target read off a figure". Filed at 5 on 28 December 2026 under the rule fixed before the run, which also asked for rounding; raised to 6 on 29 December 2026 by a ruling of the project lead (see section 4) |
 | Date | 28 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.05 dollars at API list prices: 1.92 for the searches, the code and its checks and 2.13 for the second check and this repository |
 
 ## 1. Summary
-The report published no code or data for its estimates of exposure to generative AI. This improvement rebuilds the US value of Figure 3.10 from two public files: the occupation ratings of Eloundou, Manning, Mishkin and Rock and the BLS employment counts by state and occupation for May 2023. The chain runs and gives 42.4 percent of US employment highly exposed now or in the near future, against about 43 read off the figure: inside the 4 percent band but rounding to 42, so it counts as a miss under the census rule.
+The report published no code or data for its estimates of exposure to generative AI. This improvement rebuilds the US value of Figure 3.10 from two public files: the occupation ratings of Eloundou, Manning, Mishkin and Rock and the BLS employment counts by state and occupation for May 2023. The chain runs and gives 42.4 percent of US employment highly exposed now or in the near future, against about 43 read off the figure: inside the 4 percent band but rounding to 42. The rule fixed before the run counted that as a miss. On 29 December 2026 the project lead ruled that when a target is read off a figure with no printed digits, the 4 percent band alone decides, so the number counts as a match and the study is at level 6.
 
 ## 2. What the authors published
 The report (192 pages) and its web page. No code, no data file, and no StatLink address in the PDF. Places searched for the score on 22 and 23 December 2026: the publisher's page and its "Support materials" page (refused the script), the country notes (refused), Crossref, GitHub, Zenodo, OSF and openICPSR (server errors), Harvard Dataverse (refused), Hugging Face, DataCite, two web searches. Searched again on 28 December 2026: three web searches for a StatLink or a data table of Figure 3.10 (none found) and the full report on oecd-ilibrary.org (refused the script). The OECD usually posts the values of each figure as a spreadsheet behind a StatLink on the web version of a report; that page could not be opened by script.
@@ -21,7 +21,7 @@ The report (192 pages) and its web page. No code, no data file, and no StatLink 
 Code of ours (folder `code/`) that goes from the occupation file of Eloundou et al. and the BLS state file to the share of employment in highly exposed occupations, for each of the 50 states and the District of Columbia and for the country. Every choice the report leaves open is a named switch in `code/settings.json`. A separate script (`code/diagnostics.py`) changes one switch at a time, after the result, to show which choices move the number.
 
 ## 4. How it was checked
-- Main number: ours 42.39, the figure about 43 (vector reading 42.7). Inside the 4 percent band, but it rounds to 42: a miss.
+- Main number: ours 42.39, the figure about 43 (vector reading 42.7). Inside the 4 percent band, but it rounds to 42: a miss under the rule fixed before the run, a match under the ruling of the project lead of 29 December 2026 (for a target read off a figure with no printed digits, the 4 percent band alone decides).
 - Wyoming: ours 33.91, figure about 33.8. Passed.
 - District of Columbia: ours 68.65, figure about 68.9. Passed.
 - Lowest region: ours Mississippi (33.88), the figure names Wyoming (ours 33.91, 0.03 points higher). Failed.
