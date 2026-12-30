@@ -6,7 +6,7 @@
 | Authors | OECD, 2024 (Chapter 3 by Agustin Basauri) |
 | Version used | OECD report of November 2024, https://doi.org/10.1787/83325127-en |
 | Census score before | 2 of 6: method described in detail; no code or data published |
-| Census score after | 5 of 6: the chain runs from public files and the main number lies inside the 4 percent band of a target read off a figure; mark "target read off a figure". Filed at 4 on 28 December 2026 under the rule fixed before the run, which also asked for rounding; raised to 5 on 29 December 2026 by a ruling of the project lead (see section 4) |
+| Census score after | 5 of 6: the chain runs from public files and the main number lies 1.4 percent below a target read off a figure, within the 10 percent of the census match rule since 29 December 2026; mark "target read off a figure". Filed at 4 on 28 December 2026 under the rule fixed before the run, which also asked for rounding; raised to 5 on 29 December 2026 by a ruling of the project lead (see section 4) |
 | Date | 28 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 4.05 dollars at API list prices: 1.92 for the searches, the code and its checks and 2.13 for the second check and this repository |
@@ -50,4 +50,4 @@ Python 3.11 with pandas and openpyxl. From the folder `improved/`, put the two f
 
 ## Note of 29 December 2026: the 10 percent match rule
 
-On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 5 of 6, does not change.
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 5 of 6, does not change. The main number, 42.39 against about 43 (1.4 percent below), matches under this rule without the earlier ruling on targets read off a figure, since no result needs to round to the printed digits.
